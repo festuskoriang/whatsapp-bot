@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>StatusHub</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <div id="app">
+    <header class="top">
+      <div class="brand">
+        <span class="mark"></span>
+        <div>
+          <strong>StatusHub</strong>
+          <p>WhatsApp connection manager</p>
+        </div>
+      </div>
+      <div id="userbar" class="userbar hidden"></div>
+    </header>
+
+    <main>
+      <section id="auth-panel" class="card">
+        <h1>Sign in</h1>
+        <p class="muted">Connect your WhatsApp account to StatusHub. Each customer gets an isolated session.</p>
+        <form id="auth-form">
+          <label>Email<input type="email" name="email" required autocomplete="email" /></label>
+          <label>Password<input type="password" name="password" required minlength="8" autocomplete="current-password" /></label>
+          <div class="row">
+            <button type="submit" data-mode="login">Log in</button>
+            <button type="button" class="ghost" id="register-btn">Create account</button>
+          </div>
+          <p id="auth-error" class="error"></p>
+        </form>
+      </section>
+
+      <section id="dash" class="hidden">
+        <aside class="card">
+          <h2>Subscription</h2>
+          <div id="sub-view"></div>
+          <button id="new-session">Connect WhatsApp</button>
+        </aside>
+        <section class="card grow">
+          <h2>Your WhatsApp sessions</h2>
+          <div id="sessions"></div>
+        </section>
+      </section>
+
+      <section id="detail" class="card hidden">
+        <button class="ghost" id="back">← All sessions</button>
+        <h2>Connection</h2>
+        <div id="detail-status"></div>
+        <div id="qr-box" class="qr hidden"></div>
+        <form id="pair-form" class="row">
+          <input name="phone" placeholder="Phone with country code" />
+          <button type="submit">Request pairing code</button>
+        </form>
+        <p id="pair-code" class="code"></p>
+        <p id="detail-error" class="error"></p>
+        <div class="row wrap">
+          <button id="btn-reconnect">Reconnect</button>
+          <button id="btn-disconnect" class="ghost">Disconnect</button>
+          <button id="btn-delete" class="danger">Delete session</button>
+        </div>
+      </section>
+    </main>
+  </div>
+  <script src="/app.js"></script>
+</body>
+</html>

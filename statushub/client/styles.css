@@ -1,0 +1,86 @@
+:root {
+  --bg: #07130f;
+  --panel: #0f241c;
+  --ink: #e8f6ef;
+  --muted: #9ab5a8;
+  --line: #1d3d31;
+  --accent: #25d366;
+  --danger: #ff6b6b;
+  --shadow: 0 18px 50px rgba(0, 0, 0, 0.28);
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: "Segoe UI", sans-serif;
+  background:
+    radial-gradient(circle at top right, rgba(37, 211, 102, 0.12), transparent 32%),
+    var(--bg);
+  color: var(--ink);
+}
+.top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px 8vw;
+}
+.brand { display: flex; gap: 12px; align-items: center; }
+.brand p { margin: 0; color: var(--muted); font-size: 13px; }
+.mark {
+  width: 14px; height: 14px; border-radius: 50%;
+  background: var(--accent); box-shadow: 0 0 18px var(--accent);
+}
+main { padding: 0 8vw 80px; display: grid; gap: 20px; }
+.card {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  padding: 24px;
+  box-shadow: var(--shadow);
+}
+h1, h2 { margin-top: 0; }
+.muted { color: var(--muted); }
+label { display: grid; gap: 8px; margin-bottom: 14px; font-size: 14px; }
+input {
+  background: #0a1a14;
+  border: 1px solid var(--line);
+  color: var(--ink);
+  border-radius: 10px;
+  padding: 12px 14px;
+}
+button {
+  background: var(--accent);
+  color: #06210f;
+  border: 0;
+  border-radius: 999px;
+  padding: 10px 16px;
+  font-weight: 700;
+  cursor: pointer;
+}
+button.ghost { background: transparent; color: var(--ink); border: 1px solid var(--line); }
+button.danger { background: var(--danger); color: #1a0000; }
+.row { display: flex; gap: 10px; align-items: center; }
+.row.wrap { flex-wrap: wrap; margin-top: 16px; }
+.hidden { display: none !important; }
+.error { color: var(--danger); min-height: 1.2em; }
+#dash { display: grid; grid-template-columns: 280px 1fr; gap: 20px; }
+#dash.hidden { display: none !important; }
+.session {
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 14px;
+  margin-bottom: 10px;
+  cursor: pointer;
+}
+.pill {
+  display: inline-block;
+  padding: 3px 8px;
+  border-radius: 999px;
+  background: #16392c;
+  font-size: 12px;
+}
+.qr img { width: 220px; background: white; padding: 10px; border-radius: 12px; }
+.code { font-size: 28px; letter-spacing: 4px; }
+@media (max-width: 800px) {
+  #dash { grid-template-columns: 1fr; }
+  .top, main { padding-left: 18px; padding-right: 18px; }
+}

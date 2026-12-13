@@ -1,0 +1,15 @@
+{
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "name": "`debug`: WSC (Module)",
+            "type": "debugpy",
+            "request": "launch",
+            // "module": "wsc",
+            "program": "${workspaceFolder}/.venv/bin/wsc",
+            "python": "${workspaceFolder}/.venv/bin/python",
+            "console": "integratedTerminal",
+            "justMyCode": false
+        }
+    ]
+}
